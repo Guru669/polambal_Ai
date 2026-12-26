@@ -1,22 +1,103 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Polambal AI
 
-# Run and deploy your AI Studio app
+Polambal AI is an Android emotional-support companion app built with Kotlin and Jetpack Compose. It combines anime-inspired companions, conversational AI, voice interactions, breathing exercises, mood tracking, and persistent local chat history.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/44bf0da4-afc3-47d4-a297-2a058ba983b9
+- Animated anime companion selection
+- Gemini and Groq-powered chat responses
+- Tanglish conversation support
+- Tamil and English text-to-speech
+- Optional ElevenLabs character voices
+- Breathing exercises and stress-level tracking
+- Weekly stress visualization
+- Local user profiles and chat history with Room
+- Character XP and companion progression
+- Frustration shredding and reflection tools
 
-## Run Locally
+## Tech Stack
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+- Kotlin
+- Jetpack Compose
+- Android ViewModel and Coroutines
+- Room Database
+- Retrofit, OkHttp, and Moshi
+- Gemini API
+- Groq API
+- ElevenLabs API
+- Android TextToSpeech
+- Gradle Kotlin DSL
 
+## Requirements
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
-7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+- Android Studio
+- Android SDK 36
+- Android device or emulator running API 24 or newer
+
+## Setup
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Guru669/polambal_Ai.git
+   cd polambal_Ai
+   ```
+
+2. Open the project directory in Android Studio.
+
+3. Create a `.env` file in the project root if it does not exist.
+
+4. Add the API keys used by the app:
+
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key
+   GROQ_API_KEY=your_groq_api_key
+   ELEVEN_LABS_API_KEY=your_elevenlabs_api_key
+   ```
+
+   The Secrets Gradle Plugin reads `.env` and uses `.env.example` as its default property template. Keys are inserted into `BuildConfig`; do not commit real API keys.
+
+5. Sync the Gradle project.
+
+6. Run the `app` configuration on an emulator or physical device.
+
+## Build Commands
+
+Build the debug APK:
+
+```bash
+./gradlew.bat assembleDebug
+```
+
+Build the release APK:
+
+```bash
+./gradlew.bat assembleRelease
+```
+
+Run unit tests:
+
+```bash
+./gradlew.bat test
+```
+
+## Project Structure
+
+```text
+app/src/main/java/com/example/
+  api/         API clients and response models
+  data/        Room entities, database, and repository
+  ui/          Compose screens and custom UI components
+  viewmodel/   Application state and companion behavior
+  MainActivity.kt
+```
+
+## Permissions
+
+- `INTERNET` for AI APIs and voice services
+- `RECORD_AUDIO` for speech recognition
+
+## AI Studio
+
+The original project was created in Google AI Studio:
+https://ai.studio/apps/44bf0da4-afc3-47d4-a297-2a058ba983b9
