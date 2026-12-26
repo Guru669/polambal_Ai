@@ -1,0 +1,6 @@
+{
+  "name": "Polambal AI",
+  "description": "An AI-powered anime character complaint chatbot to vent daily rants and relieve stress with expressive animations and interactive features.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
